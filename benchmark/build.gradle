@@ -1,0 +1,57 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+//apply plugin: 'kotlin-android-extensions'
+android {
+    compileSdkVersion rootProject.ext.compileSdkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    namespace "com.liulishuo.okdownload.benchmark"
+    compileOptions {
+        sourceCompatibility rootProject.ext.sourceCompatibilityVersion
+        targetCompatibility rootProject.ext.targetCompatibilityVersion
+    }
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig=true
+        aidl=true
+
+    }
+    lintOptions {
+        checkReleaseBuilds false // Add this
+        abortOnError false
+    }
+
+//    lintOptions {
+//        lintConfig file('lint.xml')
+//        textOutput 'stdout'
+//        textReport true
+//    }
+
+    defaultConfig {
+        applicationId "com.liulishuo.okdownload.benchmark"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+
+        vectorDrawables.useSupportLibrary = true
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation dep.kotlin
+
+    implementation dep.supportV7
+    implementation dep.supportDesign
+    implementation dep.supportConstraintLayout
+
+    testImplementation dep.junit
+}

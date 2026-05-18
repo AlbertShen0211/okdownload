@@ -1,0 +1,45 @@
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion rootProject.ext.compileSdkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    namespace "com.liulishuo.okdownload.breakpoint.sqlite"
+    compileOptions {
+        sourceCompatibility rootProject.ext.sourceCompatibilityVersion
+        targetCompatibility rootProject.ext.targetCompatibilityVersion
+    }
+    buildFeatures {
+        viewBinding = true
+        buildConfig=true
+        aidl=true
+
+    }
+    lintOptions {
+        checkReleaseBuilds false // Add this
+        abortOnError false
+    }
+    dexOptions {
+        preDexLibraries = !rootProject.ext.isCi
+    }
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.minSdkVersion
+    }
+}
+
+dependencies {
+    testImplementation dep.junit
+    testImplementation dep.mockito
+    testImplementation dep.assertj
+    testImplementation dep.robolectric
+    testImplementation project(':okdownload')
+    
+    implementation dep.supportAnnotations
+
+    compileOnly project(':okdownload')
+}
+//
+//apply from: rootProject.file('gradle/gradle-mvn-push.gradle')
+//if (hasProperty("isCI")) {
+//    apply from: rootProject.file('gradle/codecov.gradle')
+//}

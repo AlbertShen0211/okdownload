@@ -1,0 +1,64 @@
+subprojects {
+    buildscript {
+        repositories {
+            maven { setUrl("https://maven.aliyun.com/repository/google") }
+            maven { setUrl("https://maven.aliyun.com/repository/gradle-plugin") }
+            maven { setUrl("https://maven.aliyun.com/repository/public") }
+            mavenCentral()
+        }
+    }
+    repositories {
+        maven { setUrl("https://maven.aliyun.com/repository/central") }
+        maven { setUrl("https://maven.aliyun.com/repository/jcenter") }
+        maven { setUrl("https://maven.aliyun.com/repository/google") }
+        maven { setUrl("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { setUrl("https://maven.aliyun.com/repository/public") }
+        mavenCentral()
+    }
+
+    group = GROUP
+    version = VERSION_NAME
+}
+
+apply from: rootProject.file('gradle/dependencies.gradle')
+
+buildscript {
+    repositories {
+        maven { setUrl("https://maven.aliyun.com/repository/google") }
+        maven { setUrl("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { setUrl("https://maven.aliyun.com/repository/public") }
+        jcenter()
+        google()
+    }
+    dependencies {
+        classpath 'com.liulishuo.okcheck:gradle:0.2.8'
+        classpath 'com.android.tools.build:gradle:8.8.0'
+        classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:1.8.4'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.0"
+        classpath "org.jetbrains.dokka:dokka-gradle-plugin:2.2.0"
+    }
+}
+
+allprojects {
+  //  apply plugin: 'okcheck'
+    repositories {
+        maven { setUrl("https://maven.aliyun.com/repository/central") }
+        maven { setUrl("https://maven.aliyun.com/repository/jcenter") }
+        maven { setUrl("https://maven.aliyun.com/repository/google") }
+        maven { setUrl("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { setUrl("https://maven.aliyun.com/repository/public") }
+
+        
+        jcenter()
+        google()
+    }
+//
+//    okcheck {
+//        destination = buildDir
+//    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+

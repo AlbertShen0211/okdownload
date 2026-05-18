@@ -1,0 +1,50 @@
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion rootProject.ext.compileSdkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    namespace "com.liulishuo.okdownload"
+    defaultConfig {
+        versionName VERSION_NAME as String
+    }
+
+    compileOptions {
+        sourceCompatibility rootProject.ext.sourceCompatibilityVersion
+        targetCompatibility rootProject.ext.targetCompatibilityVersion
+    }
+
+    dexOptions {
+        preDexLibraries = !rootProject.ext.isCi
+    }
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.minSdkVersion
+    }
+    buildFeatures {
+        viewBinding = true
+        buildConfig=true
+        aidl=true
+
+    }
+    lintOptions {
+        checkReleaseBuilds false // Add this
+        abortOnError false
+    }
+}
+
+
+dependencies {
+    testImplementation dep.junit
+    testImplementation dep.mockito
+    testImplementation dep.assertj
+    testImplementation dep.robolectric
+
+    implementation dep.supportAnnotations
+
+    compileOnly dep.findbugsAnnotations
+}
+
+//apply from: rootProject.file('gradle/gradle-mvn-push.gradle')
+//if (hasProperty("isCI")) {
+//    apply from: rootProject.file('gradle/codecov.gradle')
+//}
