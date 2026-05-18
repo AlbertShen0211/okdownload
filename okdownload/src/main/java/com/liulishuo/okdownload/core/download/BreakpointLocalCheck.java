@@ -17,8 +17,6 @@
 package com.liulishuo.okdownload.core.download;
 
 import android.net.Uri;
-import android.support.annotation.NonNull;
-
 import com.liulishuo.okdownload.DownloadTask;
 import com.liulishuo.okdownload.OkDownload;
 import com.liulishuo.okdownload.core.Util;
@@ -31,6 +29,8 @@ import java.io.File;
 import static com.liulishuo.okdownload.core.cause.ResumeFailedCause.FILE_NOT_EXIST;
 import static com.liulishuo.okdownload.core.cause.ResumeFailedCause.INFO_DIRTY;
 import static com.liulishuo.okdownload.core.cause.ResumeFailedCause.OUTPUT_STREAM_NOT_SUPPORT;
+
+import androidx.annotation.NonNull;
 
 /**
  * Check whether the breakpoint is valid to reuse through the local data.

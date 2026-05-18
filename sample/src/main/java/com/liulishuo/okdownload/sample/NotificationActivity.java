@@ -22,8 +22,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.v4.app.NotificationCompat;
+import androidx.annotation.NonNull;
+import androidx.core.app.NotificationCompat;
+
 import android.view.View;
 import android.widget.TextView;
 
@@ -64,7 +65,7 @@ public class NotificationActivity extends BaseSampleActivity {
         // for cancel action on notification.
         IntentFilter filter = new IntentFilter(CancelReceiver.ACTION);
         cancelReceiver = new CancelReceiver(task);
-        registerReceiver(cancelReceiver, filter);
+        registerReceiver(cancelReceiver, filter,RECEIVER_EXPORTED);
 
         GlobalTaskManager.getImpl().attachListener(task, listener);
         GlobalTaskManager.getImpl().addAutoRemoveListenersWhenTaskEnd(task.getId());

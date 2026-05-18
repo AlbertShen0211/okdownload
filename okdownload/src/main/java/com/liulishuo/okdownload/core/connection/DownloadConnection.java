@@ -16,8 +16,8 @@
 
 package com.liulishuo.okdownload.core.connection;
 
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -81,7 +81,8 @@ public interface DownloadConnection {
          *
          * @return a Map of header fields
          */
-        @Nullable Map<String, List<String>> getResponseHeaderFields();
+        @Nullable
+        Map<String, List<String>> getResponseHeaderFields();
 
         /**
          * Returns the value of the named header field, which would be the response-header field.

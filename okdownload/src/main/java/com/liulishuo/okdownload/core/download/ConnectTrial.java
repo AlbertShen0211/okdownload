@@ -15,11 +15,6 @@
  */
 
 package com.liulishuo.okdownload.core.download;
-
-import android.support.annotation.IntRange;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-
 import com.liulishuo.okdownload.DownloadListener;
 import com.liulishuo.okdownload.DownloadTask;
 import com.liulishuo.okdownload.OkDownload;
@@ -48,6 +43,10 @@ import static com.liulishuo.okdownload.core.Util.RANGE;
 import static com.liulishuo.okdownload.core.Util.TRANSFER_ENCODING;
 import static com.liulishuo.okdownload.core.Util.VALUE_CHUNKED;
 
+import androidx.annotation.IntRange;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 /**
  * The trial connect which is just used for checking the {@code acceptRange},
  * {@code instanceLength}, {@code responseEtag}.
@@ -59,7 +58,8 @@ public class ConnectTrial {
 
     private boolean acceptRange;
     @IntRange(from = CHUNKED_CONTENT_LENGTH) private long instanceLength;
-    @Nullable private String responseEtag;
+    @Nullable
+    private String responseEtag;
     @Nullable private String responseFilename;
     private int responseCode;
 

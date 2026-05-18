@@ -15,10 +15,10 @@
  */
 
 package com.liulishuo.okdownload.core.breakpoint;
-
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
 import android.util.SparseArray;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.liulishuo.okdownload.DownloadTask;
 
@@ -40,7 +40,8 @@ public class KeyToIdMap {
         this.idToKeyMap = idToKeyMap;
     }
 
-    @Nullable public Integer get(@NonNull DownloadTask task) {
+    @Nullable
+    public Integer get(@NonNull DownloadTask task) {
         final Integer candidate = keyToIdMap.get(generateKey(task));
         if (candidate != null) return candidate;
         return null;

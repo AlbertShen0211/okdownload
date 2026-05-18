@@ -16,9 +16,6 @@
 
 package com.liulishuo.okdownload.core.download;
 
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-
 import com.liulishuo.okdownload.DownloadTask;
 import com.liulishuo.okdownload.OkDownload;
 import com.liulishuo.okdownload.core.breakpoint.BreakpointInfo;
@@ -29,6 +26,9 @@ import com.liulishuo.okdownload.core.exception.ServerCanceledException;
 import java.io.IOException;
 
 import static com.liulishuo.okdownload.core.Util.RANGE_NOT_SATISFIABLE;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 /**
  * Check whether the breakpoint is valid to reuse through the backend response.
@@ -62,7 +62,8 @@ public class BreakpointRemoteCheck {
      *
      * @return {@code null} only if the result of {@link #isResumable()} is {@code false}.
      */
-    @Nullable public ResumeFailedCause getCause() {
+    @Nullable
+    public ResumeFailedCause getCause() {
         return this.failedCause;
     }
 

@@ -19,8 +19,6 @@ package com.liulishuo.okdownload.core.download;
 import android.Manifest;
 import android.content.Context;
 import android.net.ConnectivityManager;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
 
 import com.liulishuo.okdownload.DownloadTask;
 import com.liulishuo.okdownload.OkDownload;
@@ -47,6 +45,9 @@ import static com.liulishuo.okdownload.core.cause.ResumeFailedCause.RESPONSE_CRE
 import static com.liulishuo.okdownload.core.cause.ResumeFailedCause.RESPONSE_ETAG_CHANGED;
 import static com.liulishuo.okdownload.core.cause.ResumeFailedCause.RESPONSE_PRECONDITION_FAILED;
 import static com.liulishuo.okdownload.core.cause.ResumeFailedCause.RESPONSE_RESET_RANGE_NOT_FROM_0;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 public class DownloadStrategy {
 

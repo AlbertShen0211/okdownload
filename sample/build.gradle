@@ -56,7 +56,7 @@ dependencies {
     //noinspection GradleDependency source code is not available on 26
     implementation dep.supportDesign
     //noinspection GradleDependency source code is not available on 26
-    implementation dep.supportV7
+   // implementation dep.supportV7
     // Appcompat-v7 (only Anko Commons)
     implementation dep.ankoSdk
     implementation dep.ankoV7Commons
@@ -67,7 +67,7 @@ dependencies {
     // CardView-v7
     implementation dep.ankoCardviewV7
     //noinspection GradleDependency
-    implementation dep.supportCardview
+   // implementation dep.supportCardview
     // Design
     implementation dep.ankoDesign
     implementation dep.ankoDesignCoroutines
@@ -76,7 +76,7 @@ dependencies {
     implementation dep.ankoRecyclerviewV7Coroutines
     implementation dep.kotlinxCoroutines
     implementation dep.kotlinxCoroutineAndroid
-    implementation dep.supportConstraintLayout
+   // implementation dep.supportConstraintLayout
     testImplementation dep.junit
     implementation project(':okdownload')
     implementation project(':sqlite')
@@ -85,6 +85,15 @@ dependencies {
     implementation project(':kotlin')
 
     compileOnly dep.findbugsAnnotations
+
+    implementation 'androidx.core:core-ktx:1.12.0' // 或者是你项目对应的版本
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+
+    // 1. 针对 <androidx.constraintlayout.widget.ConstraintLayout> 必须添加
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // 2. 针对 <androidx.cardview.widget.CardView> 必须添加
+    implementation 'androidx.cardview:cardview:1.0.0'
 }
 //
 //kotlin {

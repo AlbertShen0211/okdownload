@@ -16,8 +16,8 @@
 
 package com.liulishuo.okdownload.core.download;
 
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.liulishuo.okdownload.DownloadTask;
 import com.liulishuo.okdownload.OkDownload;
@@ -56,7 +56,8 @@ public class DownloadChain implements Runnable {
 
     @NonNull private final DownloadTask task;
     @NonNull private final BreakpointInfo info;
-    @NonNull private final DownloadCache cache;
+    @NonNull
+    private final DownloadCache cache;
 
     final List<Interceptor.Connect> connectInterceptorList = new ArrayList<>();
     final List<Interceptor.Fetch> fetchInterceptorList = new ArrayList<>();
@@ -132,7 +133,8 @@ public class DownloadChain implements Runnable {
         return this.cache.getOutputStream();
     }
 
-    @Nullable public synchronized DownloadConnection getConnection() {
+    @Nullable
+    public synchronized DownloadConnection getConnection() {
         return this.connection;
     }
 

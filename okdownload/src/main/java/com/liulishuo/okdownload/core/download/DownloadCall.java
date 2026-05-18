@@ -17,8 +17,9 @@
 package com.liulishuo.okdownload.core.download;
 
 import android.os.SystemClock;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.liulishuo.okdownload.DownloadTask;
 import com.liulishuo.okdownload.OkDownload;
@@ -394,7 +395,8 @@ public class DownloadCall extends NamedRunnable implements Comparable<DownloadCa
         return this.task.equals(task);
     }
 
-    @Nullable public File getFile() {
+    @Nullable
+    public File getFile() {
         return this.task.getFile();
     }
 

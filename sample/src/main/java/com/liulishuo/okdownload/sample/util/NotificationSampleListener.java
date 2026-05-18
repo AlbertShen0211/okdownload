@@ -5,7 +5,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,15 +16,18 @@
 
 package com.liulishuo.okdownload.sample.util;
 
+import android.Manifest;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.support.annotation.NonNull;
-import android.support.v4.app.NotificationCompat;
+import androidx.annotation.NonNull;
+import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import android.util.Log;
 
 import com.liulishuo.okdownload.DownloadTask;
@@ -69,6 +72,7 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
         manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
 
         final String channelId = "okdownload";
+        // 兼容 Android 8.0+ (API 26+) 的通知渠道
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             final NotificationChannel channel = new NotificationChannel(
                     channelId,
@@ -78,7 +82,6 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
         }
 
         builder = new NotificationCompat.Builder(context, channelId);
-
 
         builder.setDefaults(Notification.DEFAULT_LIGHTS)
                 .setOngoing(true)
@@ -93,6 +96,21 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
         }
     }
 
+    /**
+     * 安全发送通知的方法：统一处理 Android 13+ (API 33+) 的 POST_NOTIFICATIONS 权限校验
+     */
+    private void safeNotify(int id, Notification notification) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                Log.w("NotificationActivity", "Missing POST_NOTIFICATIONS permission. Notification blocked.");
+                return;
+            }
+        }
+        if (manager != null) {
+            manager.notify(id, notification);
+        }
+    }
+
     @Override public void taskStart(@NonNull DownloadTask task) {
         Log.d("NotificationActivity", "taskStart");
         builder.setTicker("taskStart");
@@ -100,7 +118,7 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
         builder.setAutoCancel(false);
         builder.setContentText("The task is started");
         builder.setProgress(0, 0, true);
-        manager.notify(task.getId(), builder.build());
+        safeNotify(task.getId(), builder.build());
     }
 
     @Override
@@ -110,7 +128,7 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
         builder.setContentText(
                 "The connect of " + blockIndex + " block for this task is connecting");
         builder.setProgress(0, 0, true);
-        manager.notify(task.getId(), builder.build());
+        safeNotify(task.getId(), builder.build());
     }
 
     @Override
@@ -120,7 +138,7 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
         builder.setContentText(
                 "The connect of " + blockIndex + " block for this task is connected");
         builder.setProgress(0, 0, true);
-        manager.notify(task.getId(), builder.build());
+        safeNotify(task.getId(), builder.build());
     }
 
     @Override
@@ -137,7 +155,7 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
         builder.setContentText(
                 "This task is download fromBreakpoint[" + fromBreakpoint + "]");
         builder.setProgress((int) info.getTotalLength(), (int) info.getTotalOffset(), true);
-        manager.notify(task.getId(), builder.build());
+        safeNotify(task.getId(), builder.build());
 
         totalLength = (int) info.getTotalLength();
     }
@@ -154,7 +172,7 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
 
         builder.setContentText("downloading with speed: " + taskSpeed.speed());
         builder.setProgress(totalLength, (int) currentOffset, false);
-        manager.notify(task.getId(), builder.build());
+        safeNotify(task.getId(), builder.build());
     }
 
     @Override
@@ -163,7 +181,7 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
     }
 
     @Override public void taskEnd(@NonNull final DownloadTask task, @NonNull EndCause cause,
-                                  @android.support.annotation.Nullable Exception realCause,
+                                  @androidx.annotation.Nullable Exception realCause,
                                   @NonNull SpeedCalculator taskSpeed) {
         Log.d("NotificationActivity", "taskEnd " + cause + " " + realCause);
         builder.setOngoing(false);
@@ -179,12 +197,8 @@ public class NotificationSampleListener extends DownloadListener4WithSpeed {
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override public void run() {
                 if (taskEndRunnable != null) taskEndRunnable.run();
-
-
-                manager.notify(task.getId(), builder.build());
+                safeNotify(task.getId(), builder.build());
             }
-            // because of on some android phone too frequency notify for same id would be
-            // ignored.
         }, 100);
     }
 }

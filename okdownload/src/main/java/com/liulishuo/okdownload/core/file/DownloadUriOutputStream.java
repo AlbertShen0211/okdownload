@@ -20,10 +20,12 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Build;
 import android.os.ParcelFileDescriptor;
-import android.support.annotation.NonNull;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.system.OsConstants;
+
+import androidx.annotation.NonNull;
+
 import com.liulishuo.okdownload.core.Util;
 
 import java.io.BufferedOutputStream;
